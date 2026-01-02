@@ -60,13 +60,15 @@ public:
     }
 };
 
+
 void printBorder();
-void signUp(std::vector<BankAccount> &);
+void signUp(std::vector<BankAccount> &);  
 BankAccount* Login(std::vector<BankAccount> &);
 void initialize_accounts(std::vector<BankAccount> &);
 void save_accounts(std::vector<BankAccount> &);
 int newAccountNumber(std::vector<BankAccount> &);
-void accountDashboard(BankAccount &loggedinuser,std::vector<BankAccount> &);
+bool accountDashboard(BankAccount &loggedinuser,std::vector<BankAccount> &); 
+void closingMessage(); 
 
 
 int main()
@@ -82,8 +84,8 @@ int main()
         printBorder();
         std::cout << "Which Operation do you want to perform ?\nNOTE: Enter the index of the operation:\n";
         std::cin >> user_choice;
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cin.clear(); 
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); 
         if (user_choice == 3)
             break;
         switch (user_choice)
@@ -92,11 +94,10 @@ int main()
             signUp(accounts);
             break;
         case 2:
-            loggeduser=Login(accounts);
-            printBorder();
+            loggeduser=Login(accounts); 
             if(loggeduser){
                 loggeduser->getInfo();
-                accountDashboard(*loggeduser,accounts);
+                bool exit = accountDashboard(*loggeduser,accounts);
             }
             else{
                 printBorder();
@@ -109,16 +110,17 @@ int main()
             std::cout << "Please provide valid input" << std::endl;
             break;
         }
+        if(exit) break;
     }
     printBorder();
-    std::cout << "Thank You For using Public Bank" << std::endl;
+    closingMessage();
     printBorder();
     return 0;
 }
 
 
 
-void accountDashboard(BankAccount &loggedinuser,std::vector<BankAccount> &a){
+bool accountDashboard(BankAccount &loggedinuser,std::vector<BankAccount> &a){
     while (true)
     {
         printBorder();
@@ -129,12 +131,10 @@ void accountDashboard(BankAccount &loggedinuser,std::vector<BankAccount> &a){
         printBorder();
         std::cout << "Which operation do you want to perform?"<<std::endl;
         std::cin>>operationNumber;
-        printBorder();
         if(operationNumber==3)
         {
             initialize_accounts(a);
-            std::cout<<"Loging You Out..."<<std::endl;
-            break;
+            return true;
         }
         switch (operationNumber)
         {
@@ -179,6 +179,7 @@ void accountDashboard(BankAccount &loggedinuser,std::vector<BankAccount> &a){
         }  
 
     }
+    return false;
 }
 
 
@@ -271,4 +272,8 @@ void printBorder()
 {
     std::cout << "-------------------------------------------------\n"
               << std::endl;
+}
+
+void closingMessage(){
+    std::cout << "Thank You For using Public Bank" << std::endl;
 }
